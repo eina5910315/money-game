@@ -1,11 +1,12 @@
 import { useEffect } from "react";
-import { useGameEngine, STOCK_CONFIGS } from "./hooks/useGameEngine";
+import { useGameEngine } from "./hooks/useGameEngine";
 import { calcTotalMetrics } from "./utils/calc";
 import type { StockId } from "./types/game";
 import { StockChart } from "./components/StockChart";
 import { OrderPanel } from "./components/OrderPanel";
 import { TitleScreen } from "./components/TitleScreen";
 import { ResultScreen } from "./components/ResultScreen";
+import { STOCK_CONFIGS } from "./data/stockMaster";
 
 export function App() {
   const {

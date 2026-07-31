@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { NEWS_MASTER, type NewsItem } from "../data/newsMaster";
+import { STOCK_CONFIGS } from "../data/stockMaster";
 import type {
   ActiveNews,
   GameMode,
@@ -11,7 +12,6 @@ import type {
   Position,
   PositionSide,
   Rank,
-  StockConfig,
   StockId,
 } from "../types/game";
 import {
@@ -25,38 +25,6 @@ const INITIAL_CASH = 1_000_000;
 const NEWS_INTERVAL_TICKS = 10;
 const NEWS_DISPLAY_TICKS = 5;
 const SHORT_MODE_TICKS = 180;
-
-// 1. 銘柄設定にボラティリティ倍率を追加
-export const STOCK_CONFIGS: Record<StockId, StockConfig> = {
-  stock1: {
-    id: "stock1",
-    name: "株1 (大型株)",
-    typeLabel: "安定",
-    initialPrice: 1200,
-    volatilityMult: 0.7,
-  }, // マイルドな値動き
-  stock2: {
-    id: "stock2",
-    name: "株2 (グロース)",
-    typeLabel: "成長",
-    initialPrice: 3500,
-    volatilityMult: 1.2,
-  }, // 標準やや高め
-  stock3: {
-    id: "stock3",
-    name: "株3 (仕手株)",
-    typeLabel: "高ボラ",
-    initialPrice: 150,
-    volatilityMult: 2.2,
-  }, // 激しい乱高下
-  stock4: {
-    id: "stock4",
-    name: "株4 (逆相関)",
-    typeLabel: "特殊",
-    initialPrice: 800,
-    volatilityMult: 1.0,
-  }, // 標準
-};
 
 // 6つの内部ステートごとの物理パラメータ (トレンド方向, ボラティリティ)
 const STATE_PARAMS: Record<MarketState, { trend: number; volatility: number }> =
